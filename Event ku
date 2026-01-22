@@ -1,1 +1,82 @@
 index.html
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event JB II Fish It – XYVEN Store</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#0b3d91; color:#fff; margin:0; }
+    header { text-align:center; padding:20px; background:#062c66; }
+    section { padding:20px; max-width:900px; margin:auto; }
+    .box { background:#ffffff; color:#000; border-radius:10px; padding:15px; margin-bottom:15px; }
+    .btn { display:inline-block; padding:10px 16px; background:#25D366; color:#fff; text-decoration:none; border-radius:8px; font-weight:bold; border:none; cursor:pointer; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { border-bottom:1px solid #ccc; padding:8px; text-align:center; }
+    th { background:#f1f1f1; }
+    footer { text-align:center; padding:15px; font-size:14px; opacity:0.8; }
+    input { padding:8px; width:100%; margin-bottom:8px; }
+  </style>
+</head>
+<body><header>
+  <h1>🔥 EVENT JB II FISH IT 🔥</h1>
+  <h3>by XYVEN STORE</h3>
+  <p>Target 200 Member • Waktu 5 Hari</p>
+</header><section>
+  <div class="box">
+    <h2>🎁 Hadiah Utama</h2>
+    <p><strong>DAGET DANA Rp50.000</strong></p>
+    <p>⚠️ Lewat dari 5 hari, event dinyatakan <strong>HANGUS</strong>.</p>
+  </div>  <div class="box">
+    <h2>🏆 Leaderboard</h2>
+    <table id="leaderboard">
+      <tr>
+        <th>Peringkat</th>
+        <th>Nama</th>
+        <th>Jumlah Undangan</th>
+      </tr>
+    </table>
+  </div>  <div class="box">
+    <h2>🔐 Admin Update (Khusus Admin)</h2>
+    <input type="password" id="adminPass" placeholder="Password Admin" />
+    <input type="text" id="nama" placeholder="Nama Peserta" />
+    <input type="number" id="jumlah" placeholder="Jumlah Undangan" />
+    <button class="btn" onclick="updateData()">Update Leaderboard</button>
+  </div>  <div class="box">
+    <a class="btn" href="https://chat.whatsapp.com/LIuCXiFOZgAAT8vNMZeuLo" target="_blank">JOIN GB WHATSAPP</a>
+  </div>
+</section><footer>
+  © 2026 XYVEN STORE • Event Resmi
+</footer><script>
+  const ADMIN_PASSWORD = "xyven123";
+  let data = JSON.parse(localStorage.getItem("leaderboard")) || [];
+
+  function render() {
+    const table = document.getElementById("leaderboard");
+    table.innerHTML = `<tr><th>Peringkat</th><th>Nama</th><th>Jumlah Undangan</th></tr>`;
+    data.sort((a,b)=>b.jumlah-a.jumlah);
+    data.forEach((item,i)=>{
+      table.innerHTML += `<tr><td>${i+1}</td><td>${item.nama}</td><td>${item.jumlah}</td></tr>`;
+    });
+  }
+
+  function updateData() {
+    const pass = document.getElementById("adminPass").value;
+    if(pass !== ADMIN_PASSWORD) return alert("Password salah");
+
+    const nama = document.getElementById("nama").value;
+    const jumlah = parseInt(document.getElementById("jumlah").value);
+
+    if(!nama || isNaN(jumlah)) return alert("Data tidak lengkap");
+
+    const idx = data.findIndex(d=>d.nama===nama);
+    if(idx >= 0) data[idx].jumlah = jumlah;
+    else data.push({nama, jumlah});
+
+    localStorage.setItem("leaderboard", JSON.stringify(data));
+    render();
+    alert("Leaderboard diperbarui");
+  }
+
+  render();
+</script></body>
+</html>
